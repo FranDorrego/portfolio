@@ -6,7 +6,7 @@
 #                                                                            #
 #   File: principal.py    Project: portfolio                                 #
 #   Created: 2026/11/26 21:06:51  by vm                                      #
-#   Updated: 2026/11/27 17:36:56  by vm                                      #
+#   Updated: 2026/12/03 14:41:47  by vm                                      #
 # ************************************************************************** #
 
 """
@@ -14,6 +14,7 @@ La API del panel /admin de francodorrego.com: candidaturas, CV y «Sobre mi», c
 cookie. La sirve uvicorn detras del nginx del VPS (ver README.md).
 """
 
+import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -25,9 +26,10 @@ from app.agente import TITULO
 from app import descargas
 from app.base_de_datos import BaseDeDatos
 from app.enviados import completar_envios
+from app.geo import Geo
 from app.configuracion import Configuracion, configuracion
 from app.mcp_servidor import ConToken, crear_mcp
-from app.rutas import candidaturas, cvs, perfil, publico, sesion
+from app.rutas import candidaturas, cvs, estadisticas, perfil, publico, sesion, visitas
 from app.seguridad import Freno
 
 CARPETA = Path(__file__).parent
@@ -77,6 +79,23 @@ def sembrar(bd: BaseDeDatos, sitio: str) -> None:
         (QUE_BUSCO, SOBRE_MI),
     )
 
+def preparar_geo(geo: Geo, bd: BaseDeDatos, *, bajar: bool) -> None:
+    """
+    Abre la base de DB-IP y, si falta o tiene mas de un mes, la baja en segundo plano (tarda un
+    rato y no frena el arranque). Despues completa las visitas que quedaron sin ubicacion.
+    """
+    geo.abrir()
+    if not bajar or not geo.vencida():
+        visitas.completar_ubicaciones(bd, geo)
+        return
+
+    def bajar() -> None:
+        if geo.descargar():
+            visitas.completar_ubicaciones(bd, geo)
+
+    threading.Thread(target=bajar, name="geo", daemon=True).start()
+
+
 def crear_app(ajustes: Configuracion | None = None) -> FastAPI:
     ajustes = ajustes or configuracion()
 
@@ -86,6 +105,7 @@ def crear_app(ajustes: Configuracion | None = None) -> FastAPI:
         app.state.base.abrir()
         sembrar(app.state.base, ajustes.sitio)
         completar_envios(app.state.base, ajustes.datos)
+        preparar_geo(app.state.geo, app.state.base, bajar=ajustes.bajar_geo)
         # El MCP sin estado igual necesita su administrador de sesiones corriendo.
         async with servidor_mcp.session_manager.run():
             yield
@@ -96,6 +116,7 @@ def crear_app(ajustes: Configuracion | None = None) -> FastAPI:
     app.state.configuracion = ajustes
     app.state.base = BaseDeDatos(ajustes.base_de_datos)
     app.state.freno = Freno()
+    app.state.geo = Geo(ajustes.datos)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=ajustes.origenes,
@@ -103,7 +124,8 @@ def crear_app(ajustes: Configuracion | None = None) -> FastAPI:
         allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE"],
         allow_headers=["Content-Type"],
     )
-    for modulo in (sesion, candidaturas, cvs, perfil, publico, descargas):
+    for modulo in (sesion, candidaturas, cvs, perfil, publico, descargas, visitas,
+                   estadisticas):
         app.include_router(modulo.rutas)
 
     # El servidor MCP, en /mcp/, detras del token de agente (app/mcp_servidor.py).

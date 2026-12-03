@@ -6,7 +6,7 @@
 #                                                                            #
 #   File: base_de_datos.py    Project: portfolio                             #
 #   Created: 2026/11/26 21:04:03  by vm                                      #
-#   Updated: 2026/11/27 17:36:56  by vm                                      #
+#   Updated: 2026/12/03 14:40:53  by vm                                      #
 # ************************************************************************** #
 
 """La conexion a PostgreSQL y el esquema. El esquema se crea solo al arrancar (sin borrar nada)."""
@@ -91,6 +91,38 @@ ALTER TABLE candidaturas ADD COLUMN IF NOT EXISTS enviado_cv TEXT;
 ALTER TABLE candidaturas ADD COLUMN IF NOT EXISTS enviado_carta TEXT;
 ALTER TABLE cvs ADD COLUMN IF NOT EXISTS siglas TEXT;
 ALTER TABLE cvs ADD COLUMN IF NOT EXISTS cargo TEXT;
+
+-- Estadisticas del sitio: un visitante por dispositivo (cookie fd_visitante) y una fila por cada
+-- vez que carga una pagina (app/rutas/visitas.py).
+CREATE TABLE IF NOT EXISTS visitantes (
+    id UUID PRIMARY KEY,
+    creado TIMESTAMPTZ NOT NULL DEFAULT now(),
+    ultima_visita TIMESTAMPTZ NOT NULL DEFAULT now(),
+    visitas INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS visitas (
+    id BIGSERIAL PRIMARY KEY,
+    visitante_id UUID NOT NULL REFERENCES visitantes(id) ON DELETE CASCADE,
+    fecha TIMESTAMPTZ NOT NULL DEFAULT now(),
+    ruta TEXT NOT NULL DEFAULT '/',
+    idioma TEXT NOT NULL DEFAULT '',
+    referente TEXT NOT NULL DEFAULT '',
+    ip TEXT NOT NULL DEFAULT '',
+    pais TEXT,
+    region TEXT,
+    ciudad TEXT,
+    agente TEXT NOT NULL DEFAULT '',
+    dispositivo TEXT NOT NULL DEFAULT '',
+    navegador TEXT NOT NULL DEFAULT '',
+    sistema TEXT NOT NULL DEFAULT '',
+    pantalla TEXT NOT NULL DEFAULT '',
+    zona_horaria TEXT NOT NULL DEFAULT '',
+    es_robot BOOLEAN NOT NULL DEFAULT false,
+    es_admin BOOLEAN NOT NULL DEFAULT false
+);
+CREATE INDEX IF NOT EXISTS visitas_fecha ON visitas (fecha);
+CREATE INDEX IF NOT EXISTS visitas_visitante ON visitas (visitante_id, fecha);
 
 INSERT INTO perfil (id) VALUES (1) ON CONFLICT DO NOTHING;
 """

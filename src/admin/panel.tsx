@@ -6,7 +6,7 @@
 /*                                                                            */
 /*   File: panel.tsx    Project: portfolio                                    */
 /*   Created: 2026/11/26 21:10:38  by vm                                      */
-/*   Updated: 2026/11/26 21:41:59  by vm                                      */
+/*   Updated: 2026/12/03 14:44:26  by vm                                      */
 /* ************************************************************************** */
 
 /**
@@ -15,7 +15,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import { FileText, LogOut, Send, UserRound, type LucideIcon } from 'lucide-react';
+import { BarChart3, FileText, LogOut, Send, UserRound, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/class-names';
 import { Acceso } from './acceso';
@@ -23,15 +23,16 @@ import { api, ErrorDeApi } from './api';
 import { Candidaturas } from './candidaturas';
 import { Cvs } from './cvs';
 import { Contenedor, Fondo, Foto } from './marco';
+import { Estadisticas } from './estadisticas';
+import { usePestana, type Pestana } from './rutas';
 import { SobreMi } from './sobre-mi';
 import type { Borrador, Candidatura, Cv, EstadoDeSesion } from './tipos';
-
-type Pestana = 'candidaturas' | 'cvs' | 'sobre-mi';
 
 const PESTANAS: { id: Pestana; texto: string; Icono: LucideIcon }[] = [
   { id: 'candidaturas', texto: 'Candidaturas', Icono: Send },
   { id: 'cvs', texto: 'CVs', Icono: FileText },
   { id: 'sobre-mi', texto: 'Sobre mí', Icono: UserRound },
+  { id: 'estadisticas', texto: 'Estadísticas', Icono: BarChart3 },
 ];
 
 const ENLACE =
@@ -93,7 +94,7 @@ function Barra({
 }
 
 function Escritorio({ email, alSalir }: { email: string; alSalir: () => void }): JSX.Element {
-  const [pestana, setPestana] = useState<Pestana>('candidaturas');
+  const [pestana, setPestana] = usePestana();
   const [{ candidaturas, cvs }, setDatos] = useState<{ candidaturas: Candidatura[]; cvs: Cv[] }>({
     candidaturas: [],
     cvs: [],
@@ -134,6 +135,7 @@ function Escritorio({ email, alSalir }: { email: string; alSalir: () => void }):
             />
           )}
           {pestana === 'sobre-mi' && <SobreMi />}
+          {pestana === 'estadisticas' && <Estadisticas />}
         </main>
       </Contenedor>
     </Fondo>

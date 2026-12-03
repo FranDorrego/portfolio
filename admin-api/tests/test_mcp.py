@@ -6,7 +6,7 @@
 #                                                                            #
 #   File: test_mcp.py    Project: portfolio                                  #
 #   Created: 2026/11/27 15:25:18  by vm                                      #
-#   Updated: 2026/11/27 17:37:25  by vm                                      #
+#   Updated: 2026/12/03 14:42:13  by vm                                      #
 # ************************************************************************** #
 
 """El servidor MCP: la puerta con token, las herramientas y los enlaces de descarga firmados."""
@@ -38,7 +38,7 @@ def mcp(tmp_path: Path) -> Iterator[TestClient]:
     with psycopg.connect(URL, autocommit=True) as conexion:
         conexion.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
     ajustes = Configuracion(base_de_datos=URL, datos=tmp_path, token_de_agente=TOKEN,
-                            url_publica="http://testserver", cookie_segura=False)
+                            url_publica="http://testserver", cookie_segura=False, bajar_geo=False)
     with TestClient(crear_app(ajustes)) as cliente:
         yield cliente
 
@@ -71,7 +71,7 @@ def test_el_token_va_en_la_cabecera_o_en_la_direccion(mcp: TestClient) -> None:
     nombres = {t["name"] for t in por_cabecera}
     assert {t["name"] for t in por_direccion["result"]["tools"]} == nombres
     assert {"registrar_candidatura", "adaptar_cv", "rehacer_cv", "enlaces_de_descarga",
-            "guardar_sobre_mi", "subir_cv_pdf"} <= nombres
+            "guardar_sobre_mi", "subir_cv_pdf", "ver_estadisticas"} <= nombres
 
 
 def test_registrar_por_mcp_y_descargar(mcp: TestClient) -> None:

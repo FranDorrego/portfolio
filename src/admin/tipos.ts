@@ -6,7 +6,7 @@
 /*                                                                            */
 /*   File: tipos.ts    Project: portfolio                                     */
 /*   Created: 2026/11/26 21:08:08  by vm                                      */
-/*   Updated: 2026/11/27 17:38:24  by vm                                      */
+/*   Updated: 2026/12/03 14:43:28  by vm                                      */
 /* ************************************************************************** */
 
 /** Lo que devuelve la API del panel (admin-api/). */
@@ -133,3 +133,65 @@ export const ESTADOS: Record<Estado, string> = {
 };
 
 export const IDIOMAS: Record<Idioma, string> = { es: 'Español', pt: 'Português', en: 'English' };
+
+export interface Fila {
+  nombre: string;
+  visitas: number;
+  visitantes: number;
+}
+
+export interface Dia {
+  dia: string;
+  visitas: number;
+  visitantes: number;
+}
+
+export interface Visitante {
+  id: string;
+  creado: string;
+  ultima_visita: string;
+  visitas: number;
+  ip: string;
+  pais: string | null;
+  ciudad: string | null;
+  dispositivo: string;
+  navegador: string;
+  llego_desde: string;
+}
+
+export interface VisitaDeUnVisitante {
+  fecha: string;
+  ruta: string;
+  idioma: string;
+  referente: string;
+  ip: string;
+  pais: string | null;
+  region: string | null;
+  ciudad: string | null;
+  dispositivo: string;
+  navegador: string;
+  sistema: string;
+  pantalla: string;
+  zona_horaria: string;
+  es_robot: boolean;
+  es_admin: boolean;
+}
+
+export interface DatosDeEstadisticas {
+  dias: number;
+  visitas: number;
+  visitantes: number;
+  hoy: number;
+  nuevos: number;
+  volvieron: number;
+  por_dia: Dia[];
+  paises: Fila[];
+  ciudades: Fila[];
+  paginas: Fila[];
+  referentes: Fila[];
+  dispositivos: Fila[];
+  navegadores: Fila[];
+  sistemas: Fila[];
+  idiomas: Fila[];
+  lista: Visitante[];
+}

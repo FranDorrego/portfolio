@@ -6,7 +6,7 @@
 #                                                                            #
 #   File: mcp_servidor.py    Project: portfolio                              #
 #   Created: 2026/11/27 15:24:38  by vm                                      #
-#   Updated: 2026/11/27 17:37:25  by vm                                      #
+#   Updated: 2026/12/03 14:42:13  by vm                                      #
 # ************************************************************************** #
 
 """
@@ -35,7 +35,7 @@ from app.archivos import TAMANO_MAXIMO
 from app.base_de_datos import BaseDeDatos
 from app.configuracion import Configuracion
 from app.descargas import enlace_firmado
-from app.rutas import candidaturas, cvs, perfil
+from app.rutas import candidaturas, cvs, estadisticas, perfil
 
 Idioma = Literal["es", "pt", "en"]
 Estado = Literal["sin_contacto", "contacto", "videollamada", "oferta", "rechazada"]
@@ -226,6 +226,15 @@ def crear_mcp(bd: BaseDeDatos, configuracion: Configuracion) -> FastMCP:
     def borrar_cv(cv_id: int) -> dict[str, Any]:
         """Borra un CV subido o adaptado (los del sitio y las bases no se borran)."""
         return _resultado(lambda: cvs.borrar(cv_id, bd, configuracion))
+
+    @servidor.tool()
+    def ver_estadisticas(dias: int = 30) -> dict[str, Any]:
+        """
+        Las visitas a francodorrego.com en los últimos `dias` (1 a 365): visitas, visitantes,
+        nuevos y los que volvieron, por día, países, ciudades, páginas, de dónde llegan,
+        dispositivos y la lista de visitantes. No cuenta robots ni las visitas de Franco.
+        """
+        return _resultado(lambda: estadisticas.resumen(bd, max(1, min(dias, 365))))
 
     @servidor.tool()
     def enlaces_de_descarga(cv_id: int, horas: int = 72) -> dict[str, Any]:

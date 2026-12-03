@@ -6,7 +6,7 @@
 /*                                                                            */
 /*   File: api.ts    Project: portfolio                                       */
 /*   Created: 2026/11/26 21:08:08  by vm                                      */
-/*   Updated: 2026/11/27 17:38:24  by vm                                      */
+/*   Updated: 2026/12/03 14:43:28  by vm                                      */
 /* ************************************************************************** */
 
 /**
@@ -14,7 +14,15 @@
  * vive en api.francodorrego.com, el mismo sitio que la pagina, asi que la cookie viaja sola.
  */
 
-import type { Candidatura, Cv, EstadoDeSesion, Perfil } from './tipos';
+import type {
+  Candidatura,
+  Cv,
+  DatosDeEstadisticas,
+  EstadoDeSesion,
+  Perfil,
+  Visitante,
+  VisitaDeUnVisitante,
+} from './tipos';
 
 /** La direccion de la API: VITE_ADMIN_API (vite.config.ts pone la de produccion). */
 export const API = String(import.meta.env.VITE_ADMIN_API ?? '').replace(/\/+$/, '');
@@ -130,6 +138,10 @@ export const api = {
   /** Para bajar como «<siglas> - <cargo> - Franco Dorrego.pdf». */
   descargaDelPdf: (id: number) => `${API}/api/cvs/${id}/pdf?descargar=true`,
   descargaDeLaCarta: (id: number) => `${API}/api/cvs/${id}/carta.pdf?descargar=true`,
+
+  estadisticas: (dias: number) => pedir<DatosDeEstadisticas>(`/api/estadisticas?dias=${dias}`),
+  visitante: (id: string) =>
+    pedir<Visitante & { historial: VisitaDeUnVisitante[] }>(`/api/estadisticas/visitantes/${id}`),
 
   perfil: () => pedir<Perfil>('/api/perfil'),
   guardarPerfil: (datos: Perfil) => pedir<Perfil>('/api/perfil', json('PUT', datos)),

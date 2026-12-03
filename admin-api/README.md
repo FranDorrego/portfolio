@@ -27,6 +27,7 @@ formato para ATS (`app/pdf.py`) y adapta un CV a una vacante con la API de Claud
 | `LLM_MODEL` | El modelo de Claude del agente (por defecto `claude-opus-5-5`) |
 | `LLM_EFFORT` | Cuánto piensa: `low`, `medium` (por defecto), `high`, `xhigh` o `max` |
 | `SITE_URL` | El sitio, de donde el agente lee el catálogo completo de proyectos (`llms-full.txt`) |
+| `GEO_DOWNLOAD` | `false` para no bajar la base de ubicaciones de DB-IP (en las pruebas) |
 | `COOKIE_SECURE` | `false` solo en local, sin HTTPS |
 
 ## Correrlo en local
@@ -79,6 +80,16 @@ herramientas (`app/mcp_servidor.py`) llaman a las mismas funciones que las rutas
 `enlaces_de_descarga` devuelve direcciones firmadas (`/api/descargas/...`) que bajan el CV o la
 carta en PDF sin login, para subirlos a otra plataforma. Vencen (72 horas por defecto, hasta 30
 días) y se invalidan todas si cambia `AGENT_TOKEN`. `PUBLIC_API_URL` es la base de esas direcciones.
+
+## Estadísticas del sitio
+
+Cada carga de página de francodorrego.com avisa a `POST /api/visitas` (público). La API le da
+al dispositivo la cookie `fd_visitante` (un id al azar que se renueva en cada visita, así que no
+vence) y guarda la visita: página, idioma, de dónde llegó, IP, país, región y ciudad (con la base
+libre de DB-IP, que se baja al servidor una vez por mes y se consulta ahí), dispositivo,
+navegador y sistema. Los robots y las visitas con la sesión del panel abierta quedan marcados y
+no cuentan. El panel las muestra en `/admin/estadisticas/` (`GET /api/estadisticas?dias=30`), y
+por MCP, `ver_estadisticas`.
 
 ## Seguridad
 

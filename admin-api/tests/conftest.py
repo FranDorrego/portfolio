@@ -6,7 +6,7 @@
 #                                                                            #
 #   File: conftest.py    Project: portfolio                                  #
 #   Created: 2026/11/26 21:07:25  by vm                                      #
-#   Updated: 2026/11/26 21:07:25  by vm                                      #
+#   Updated: 2026/12/03 14:41:47  by vm                                      #
 # ************************************************************************** #
 
 """Pruebas contra un PostgreSQL de verdad (TEST_DATABASE_URL); sin el, se saltean."""
@@ -34,7 +34,7 @@ def cliente(tmp_path: Path) -> Iterator[TestClient]:
         conexion.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
     ajustes = Configuracion(base_de_datos=URL, datos=tmp_path, token_de_alta="token-de-prueba",
                             clave_de_ia="", origenes=["https://francodorrego.com"],
-                            sitio="https://francodorrego.com", cookie_segura=False)
+                            sitio="https://francodorrego.com", cookie_segura=False, bajar_geo=False)
     with TestClient(crear_app(ajustes)) as cliente:
         yield cliente
 

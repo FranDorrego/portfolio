@@ -6,3 +6,4 @@ fpdf2==2.8.1
 httpx==0.29.0
 mcp==1.30.0
 anthropic==2.14.0
+maxminddb==3.3.0

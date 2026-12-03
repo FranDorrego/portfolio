@@ -6,7 +6,7 @@
 #                                                                            #
 #   File: configuracion.py    Project: portfolio                             #
 #   Created: 2026/11/26 21:03:43  by vm                                      #
-#   Updated: 2026/11/27 18:25:52  by vm                                      #
+#   Updated: 2026/12/03 14:41:47  by vm                                      #
 # ************************************************************************** #
 
 """La configuracion sale del entorno: la carga ArduMaker en el despliegue (nada va en el codigo)."""
@@ -48,6 +48,10 @@ class Configuracion:
         default_factory=lambda: os.environ.get(
             "PUBLIC_API_URL", "https://api.francodorrego.com"
         ).rstrip("/")
+    )
+    # Bajar la base de ubicaciones de DB-IP (app/geo.py). En las pruebas va apagado.
+    bajar_geo: bool = field(
+        default_factory=lambda: os.environ.get("GEO_DOWNLOAD", "true").lower() != "false"
     )
     cookie_segura: bool = field(
         default_factory=lambda: os.environ.get("COOKIE_SECURE", "true").lower() != "false"

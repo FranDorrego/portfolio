@@ -6,7 +6,7 @@
 /*                                                                            */
 /*   File: prerender.mjs    Project: portfolio                                */
 /*   Created: 2026/11/26 01:43:49  by vm                                      */
-/*   Updated: 2026/11/26 16:58:15  by vm                                      */
+/*   Updated: 2026/12/03 14:43:15  by vm                                      */
 /* ************************************************************************** */
 
 /**
@@ -71,6 +71,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
       path.join(RAIZ, 'dist', `resume${idioma === 'pt' ? '-pt' : ''}.json`),
       JSON.stringify(resume, null, 2) + '\n',
     );
+  }
+  // El panel: una copia de su pagina por pestana, para abrir /admin/estadisticas/ y las demas
+  // directo (src/admin/rutas.ts).
+  const panel = leer('dist/admin/index.html');
+  for (const pestana of ['cvs', 'sobre-mi', 'estadisticas']) {
+    mkdirSync(path.join(RAIZ, 'dist/admin', pestana), { recursive: true });
+    writeFileSync(path.join(RAIZ, 'dist/admin', pestana, 'index.html'), panel);
   }
   rmSync(SERVIDOR, { recursive: true, force: true });
   console.log('prerender: paginas, llms.txt, llms-full.txt, /cv/ y resume.json en es y pt');
