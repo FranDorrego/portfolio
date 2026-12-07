@@ -21,7 +21,7 @@ bueno y lo que tengo que mejorar, preguntas frecuentes y cómo contactarme.
 - 🌍 **Idiomas:** portugués por defecto; español si el equipo de la persona está en español
 - ⭐ **Clientes:** opiniones de Workana en `src/data/testimonios.ts`
 - 🤖 **Para máquinas (bots, agentes de IA, ATS, APIs):** el HTML sale pre-renderizado con todo
-  el contenido (los 45 proyectos incluidos) y el CV está además en:
+  el contenido (los 53 proyectos incluidos) y el CV está además en:
   - HTML simple: [`/cv/`](https://francodorrego.com/cv/) · [`/pt/cv/`](https://francodorrego.com/pt/cv/)
   - PDF con texto real: `/cv-franco-dorrego.pdf` · `/cv-franco-dorrego-pt.pdf` (lo reimprime la
     acción de GitHub cuando cambia el contenido)

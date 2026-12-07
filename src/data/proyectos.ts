@@ -29,17 +29,24 @@ import { BOT_MUNICIPAL } from './proyectos/bot-municipal';
 import { BOTMINERO } from './proyectos/botminero';
 import { BRIGHT_VENTURES } from './proyectos/bright-ventures';
 import { CHATBOTS_DEMO } from './proyectos/chatbots-demo';
+import { CNC_LASER } from './proyectos/cnc-laser';
+import { CNC_ROUTER } from './proyectos/cnc-router';
 import { COMANDERA } from './proyectos/comandera';
 import { COMPUTACION_OK } from './proyectos/computacion-ok';
 import { CONTABILIDAD_INTERNA } from './proyectos/contabilidad-interna';
 import { CRYPTOEXCEL } from './proyectos/cryptoexcel';
+import { CURSO_ARDUINO_ESPANA } from './proyectos/curso-arduino-espana';
+import { CURSO_IMPRESION_3D } from './proyectos/curso-impresion-3d';
 import { DEMOS_INTERACTIVAS } from './proyectos/demos-interactivas';
 import { DINAMARCA_TOURS } from './proyectos/dinamarca-tours';
 import { DISTRIVALTO } from './proyectos/distrivalto';
 import { ESTANDARES_CLI } from './proyectos/estandares-cli';
+import { GESTION_ALUMNOS } from './proyectos/gestion-alumnos';
 import { HEMINGUAU } from './proyectos/heminguau';
+import { IMPRESORA_3D } from './proyectos/impresora-3d';
 import { ITBANK } from './proyectos/itbank';
 import { JAVA_ACADEMICO } from './proyectos/java-academico';
+import { KIT_3D } from './proyectos/kit-3d';
 import { MAILCONNECTOR } from './proyectos/mailconnector';
 import { MEETING_ROOM_42 } from './proyectos/meeting-room-42';
 import { MEETINGS } from './proyectos/meetings';
@@ -47,6 +54,7 @@ import { MIGRACION_HOSTING } from './proyectos/migracion-hosting';
 import { MIKE } from './proyectos/mike';
 import { MYL_EVENT_MAGIC } from './proyectos/myl-event-magic';
 import { OLI_VARA } from './proyectos/oli-vara';
+import { PIROTECNIA_ESP8266 } from './proyectos/pirotecnia-esp8266';
 import { PLATAFORMA_INGLES } from './proyectos/plataforma-ingles';
 import { PROSPECCION } from './proyectos/prospeccion';
 import { SHA256 } from './proyectos/sha256';
@@ -103,6 +111,14 @@ const CATALOGO: Proyecto[] = [
   VIDEO_PROCESSING_API,
   ITBANK,
   ACADEMIA_ARDUINO,
+  CNC_LASER,
+  CNC_ROUTER,
+  KIT_3D,
+  IMPRESORA_3D,
+  PIROTECNIA_ESP8266,
+  CURSO_ARDUINO_ESPANA,
+  CURSO_IMPRESION_3D,
+  GESTION_ALUMNOS,
   MEETING_ROOM_42,
   SHA256,
   SONAE_DEMO,
