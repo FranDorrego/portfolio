@@ -54,6 +54,7 @@ import { MIGRACION_HOSTING } from './proyectos/migracion-hosting';
 import { MIKE } from './proyectos/mike';
 import { MYL_EVENT_MAGIC } from './proyectos/myl-event-magic';
 import { OLI_VARA } from './proyectos/oli-vara';
+import { PDF_SANITIZER } from './proyectos/pdf-sanitizer';
 import { PIROTECNIA_ESP8266 } from './proyectos/pirotecnia-esp8266';
 import { PLATAFORMA_INGLES } from './proyectos/plataforma-ingles';
 import { PROSPECCION } from './proyectos/prospeccion';
@@ -81,6 +82,7 @@ const CATALOGO: Proyecto[] = [
   PLATAFORMA_INGLES,
   DINAMARCA_TOURS,
   ARDUMAKER_MCP,
+  PDF_SANITIZER,
   CRYPTOEXCEL,
   MEETINGS,
   AGENTE_MINIVPS,
