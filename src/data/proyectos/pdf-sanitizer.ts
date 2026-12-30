@@ -72,6 +72,7 @@ export const PDF_SANITIZER: Proyecto = {
     { icon: 'documento', label: { es: 'PDF seguro', pt: 'PDF seguro' } },
   ],
   repositoryUrl: 'https://github.com/FranDorrego/complydoc/tree/main/server',
+  demoUrl: 'https://complydoc.arducloud.com',
   featured: false,
   visibility: 'publico',
 };
