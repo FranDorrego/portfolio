@@ -9,23 +9,23 @@
 /*   Updated: 2026/12/30 18:50:00  by claude                                  */
 /* ************************************************************************** */
 
-/** PDF Sanitizer: interfaz web y API sobre complydoc, un proyecto de código abierto. */
+/** PDF Sanitizer: una página propia que usa complydoc, un proyecto de código abierto. */
 
 import type { Proyecto } from '@/types/proyecto';
 
 export const PDF_SANITIZER: Proyecto = {
   id: 'pdf-sanitizer',
   slug: 'pdf-sanitizer-complydoc',
-  title: 'PDF Sanitizer (complydoc)',
+  title: 'PDF Sanitizer',
   category: 'propio',
   categoryNote: { es: 'Aporte a código abierto', pt: 'Contributo para código aberto' },
   shortDescription: {
-    es: 'Página y API para sanear un PDF sin instalar nada: enmascara datos personales y quita texto oculto y metadatos, con el motor de código abierto complydoc.',
-    pt: 'Página e API para sanitizar um PDF sem instalar nada: mascara dados pessoais e remove texto oculto e metadados, com o motor de código aberto complydoc.',
+    es: 'Página para sanear un PDF sin instalar nada: enmascara datos personales y quita texto oculto y metadatos, con el motor de código abierto complydoc.',
+    pt: 'Página para sanitizar um PDF sem instalar nada: mascara dados pessoais e remove texto oculto e metadados, com o motor de código aberto complydoc.',
   },
   fullDescription: {
-    es: 'complydoc es un proyecto de código abierto de Duarte Cardoso que se usa como librería de Python. Con su acuerdo hice un fork y le sumé una carpeta `server/`: una página en tres idiomas y una API donde se suben varios PDF a la vez, cada uno entra en una cola, pasa por complydoc y queda listo para descargar. Los archivos se borran a las 24 horas. Todo se levanta con un solo `docker compose up`.',
-    pt: 'O complydoc é um projeto de código aberto de Duarte Cardoso que se usa como biblioteca de Python. Com o acordo dele fiz um fork e juntei-lhe uma pasta `server/`: uma página em três línguas e uma API onde se enviam vários PDF de uma vez, cada um entra numa fila, passa pelo complydoc e fica pronto para descarregar. Os ficheiros são apagados ao fim de 24 horas. Tudo arranca com um único `docker compose up`.',
+    es: 'complydoc es un proyecto de código abierto de Duarte Cardoso que se usa como librería de Python. Con su acuerdo hice un fork y le sumé una carpeta `server/`: una página en tres idiomas donde se suben varios PDF a la vez, cada uno entra en una cola, pasa por complydoc y queda listo para descargar. Los archivos se borran a las 24 horas. Todo se levanta con un solo `docker compose up`.',
+    pt: 'O complydoc é um projeto de código aberto de Duarte Cardoso que se usa como biblioteca de Python. Com o acordo dele fiz um fork e juntei-lhe uma pasta `server/`: uma página em três línguas onde se enviam vários PDF de uma vez, cada um entra numa fila, passa pelo complydoc e fica pronto para descarregar. Os ficheiros são apagados ao fim de 24 horas. Tudo arranca com um único `docker compose up`.',
   },
   problem: {
     es: 'Para usar complydoc había que instalar Python y escribir código. Quien solo quiere limpiar un PDF antes de mandarlo a una IA o a un tercero no tenía cómo.',
@@ -36,8 +36,8 @@ export const PDF_SANITIZER: Proyecto = {
     pt: 'Um serviço autogerido sob um único domínio: o nginx serve a página e distribui `/api` por duas réplicas de FastAPI, três workers processam a fila e um processo à parte apaga o que expirou. Cada PDF é processado num processo filho e de dez em dez páginas, para que um documento pesado não derrube o worker.',
   },
   role: {
-    es: 'Diseño del servicio, de la página y de la API. El saneado es de complydoc; el código lo escribí con IA.',
-    pt: 'Desenho do serviço, da página e da API. A sanitização é do complydoc; o código escrevi-o com IA.',
+    es: 'Diseño del servicio y de la página. El enmascarado es de complydoc; el código lo escribí con IA.',
+    pt: 'Desenho do serviço e da página. A máscara é do complydoc; o código escrevi-o com IA.',
   },
   architecture: [
     { es: 'nginx: página estática y proxy de `/api`', pt: 'nginx: página estática e proxy de `/api`' },
@@ -72,7 +72,7 @@ export const PDF_SANITIZER: Proyecto = {
     { icon: 'documento', label: { es: 'PDF seguro', pt: 'PDF seguro' } },
   ],
   repositoryUrl: 'https://github.com/FranDorrego/complydoc/tree/main/server',
-  demoUrl: 'https://complydoc.arducloud.com',
+  demoUrl: 'https://pdfsanitizer.arducloud.com',
   featured: false,
   visibility: 'publico',
 };
